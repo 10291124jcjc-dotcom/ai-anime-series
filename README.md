@@ -14,7 +14,7 @@ https://github.com/user-attachments/assets/e5a676d8-4351-4d53-bd03-b03cda3ba8f8
 
 他又带着玫瑰来看念念了。她笑他爱哭，他却一句也听不见。
 
-[单独播放](https://github.com/user-attachments/assets/e5a676d8-4351-4d53-bd03-b03cda3ba8f8)　·　[看五段怎么接](docs/08-production.md)
+[大屏播放与五段拆解](docs/08-production.md)　·　[下载原片](https://github.com/10291124jcjc-dotcom/ai-anime-series/raw/refs/heads/main/assets/niannian.mp4)
 
 </td>
 <td width="50%" valign="top">
@@ -183,7 +183,7 @@ python scripts/compile.py concat 合集.mp4 ep01.mp4 ep02.mp4 --titles "第1集"
 
 ## English
 
-Watch both full films above. [Niannian](https://github.com/user-attachments/assets/e5a676d8-4351-4d53-bd03-b03cda3ba8f8) is a 130-second romantic drama with four characters and five joined clips. [The Pancake Chase](https://github.com/user-attachments/assets/3e79e4f6-5893-4660-870c-5d18d0f3dc05) is a 30-second silent comedy made in one generation. Unmute the first player for the original Mandarin dialogue.
+Watch both full films above. [Niannian](docs/08-production.md) is a 130-second romantic drama with four characters and five joined clips. [The Pancake Chase](https://github.com/user-attachments/assets/3e79e4f6-5893-4660-870c-5d18d0f3dc05) is a 30-second silent comedy made in one generation. Unmute the first player for the original Mandarin dialogue.
 
 For dialogue-driven series, start with the [two-part example](examples/rain-stop/preview.md). Run `python scripts/drama.py examples/rain-stop/story.json --out build/rain` locally to generate character and set briefs, panel prompts, ordered references, timed dialogue, and separate motion prompts. Use [Renoise MCP](docs/08-production.md), [Seedance or MiniMax](docs/11-direct-api.md), [MAGI-2](docs/12-magi.md), or [OpenRouter](docs/10-openrouter.md). [Dubbing](docs/09-voice.md) works with local recordings or optional MiniMax speech. Generation costs depend on the provider. The original silent comedy workflow follows.
 

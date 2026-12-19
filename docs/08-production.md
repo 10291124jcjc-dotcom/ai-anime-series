@@ -4,7 +4,7 @@
 
 https://github.com/user-attachments/assets/e5a676d8-4351-4d53-bd03-b03cda3ba8f8
 
-[单独打开视频](https://github.com/user-attachments/assets/e5a676d8-4351-4d53-bd03-b03cda3ba8f8)　·　[回首页对比无对白喜剧《抢煎饼》](../README.md)
+[下载《念念》原始 MP4，64.4 MB](https://github.com/10291124jcjc-dotcom/ai-anime-series/raw/refs/heads/main/assets/niannian.mp4)　·　[回首页对比无对白喜剧《抢煎饼》](../README.md)
 
 打开播放器声音，可以听到五段视频各自生成的普通话对白和环境声。成片沿用模型原声，未追加统一配音。
 
