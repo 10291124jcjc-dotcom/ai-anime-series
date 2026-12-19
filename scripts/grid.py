@@ -2,7 +2,7 @@
 """拼宫格、改排版。只用 Pillow。
 
 用法：
-  python grid.py grid 输出.png 图1 图2 ... [--cols 3]      单格图拼成宫格，每格左上角标序号（故事板某格重出后拼回去；配角设定图拼成一张）
+  python grid.py grid 输出.png 图1 图2 ... [--cols 3] [--clean]    单格拼宫格，--clean 等大无数字无边框
   python grid.py split 故事板.png 输出文件夹 [--rows 3 --cols 3]   把一张宫格故事板切成单格，方便只换其中一格
   python grid.py rewrap 宽图.png [--parts 4 --rows 2]       横向很长的图（比如车的四视图）等分后改排成几行，宽高比回到 0.4–2.5 以内
 
@@ -49,6 +49,9 @@ def layout(n, cols):
 
 
 def cmd_grid(args):
+    clean = "--clean" in args
+    if clean:
+        args.remove("--clean")
     cols = opt(args, "--cols", 0)
     out, files = args[0], args[1:]
     if not files:
@@ -57,7 +60,9 @@ def cmd_grid(args):
     w = max(i.width for i in ims)
     h = max(i.height for i in ims)
     rows, cols = layout(len(ims), cols)
-    gap = max(8, w // 60)
+    if clean and any(i.size != (w, h) for i in ims):
+        sys.exit("--clean 需要全部单格等宽等高，先统一单格分辨率。")
+    gap = 0 if clean else max(8, w // 60)
     canvas = Image.new("RGB", (cols * w + (cols + 1) * gap, rows * h + (rows + 1) * gap), "white")
     d = ImageDraw.Draw(canvas)
     f = font(max(24, h // 12))
@@ -66,6 +71,8 @@ def cmd_grid(args):
         x = gap + c * (w + gap) + (w - im.width) // 2
         y = gap + r * (h + gap) + (h - im.height) // 2
         canvas.paste(im, (x, y))
+        if clean:
+            continue
         d.rectangle([x, y, x + im.width - 1, y + im.height - 1], outline="black", width=max(2, w // 300))
         d.text((x + w // 40, y + h // 40), str(k + 1), fill="black", font=f,
                stroke_width=max(2, h // 150), stroke_fill="white")

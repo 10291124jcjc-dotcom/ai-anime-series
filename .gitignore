@@ -1,3 +1,15 @@
 __pycache__/
 *.pyc
 */review/
+build/
+out/
+clips/
+dub/
+.env
+.env.*
+*.local.json
+ids.json
+urls.json
+renoise*.json
+*.pem
+.DS_Store

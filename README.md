@@ -1,6 +1,12 @@
-# AI 动画单元剧 · AI Anime Series
+# AI 动画短剧 · AI Anime Series
 
-[中文](#中文) · [English](#english)
+[中文](#中文) · [English](#english) · [安装到 Codex 或 Claude Code](#安装) · [Skill 入口](SKILL.md)
+
+给助手一句故事，沿用同一批原创角色拍下一集。支持**带对白的多场景连续剧**和**无对白动作喜剧**。已有剧本也可以从出图、分镜、配音或拼接环节开始。
+
+[直接看两段剧本和逐镜提示词](examples/rain-stop/preview.md)　·　[五段 130 秒制作记录](docs/08-production.md)　·　[本地配音](docs/09-voice.md)
+
+**原有单元剧成片**
 
 https://github.com/user-attachments/assets/3e79e4f6-5893-4660-870c-5d18d0f3dc05
 
@@ -10,9 +16,61 @@ https://github.com/user-attachments/assets/3e79e4f6-5893-4660-870c-5d18d0f3dc05
 
 ## 中文
 
+### 安装
+
+在终端中按使用的工具选择一条命令。已安装过的用户先保留自定义内容，再在旧目录运行 `git pull --ff-only`。
+
+```sh
+git clone https://github.com/10291124jcjc-dotcom/ai-anime-series.git ~/.codex/skills/ai-anime-series
+git clone https://github.com/10291124jcjc-dotcom/ai-anime-series.git ~/.claude/skills/ai-anime-series
+```
+
+在 Windows PowerShell 中，第二个参数使用 `"$HOME/.codex/skills/ai-anime-series"` 或 `"$HOME/.claude/skills/ai-anime-series"`。重开会话后，用自己的话提出需求。例如：
+
+> 用 ai-anime-series 给我做一集雨夜修伞铺的动画。修伞师和公交司机，两人各有独立音色。先给三个结尾，选一个写成 24 秒的两段剧本。生成三视图、场景、道具和宫格，逐镜标出引用与台词。先停在分镜审核。
+
+> 沿用上一集的人物和声音。下一集讲一个孩子归还了一把店里从来没有的伞。换剧情，保留修伞铺。先给我镜头表和试读时间，不要生成视频。
+
+### 先试一个有对白的故事
+
+在仓库根目录用 Python 3.9+ 运行，以下命令无需 API 密钥，也不调用生图或视频服务。第二条只检查哪些句子还缺录音。
+
+```sh
+python scripts/drama.py examples/rain-stop/story.json --out build/rain
+python scripts/dub.py build/rain/cues.json
+```
+
+打开 `build/rain/timeline.md` 检查两段、八镜、五句对白。第一句讲到一半就切到伞骨特写，画外音继续。每一段有自己的一张宫格，图片、道具和声音根据本段需要编号。`--out` 选空目录，避免覆盖改过的文件。
+
+| 想解决的问题 | 从哪里开始 |
+|---|---|
+| 只有一个点子，怎样避免从头到尾都靠旁白 | [开拍单](templates/drama-brief.md) · [写剧本与续集](docs/06-writing.md) · [可修改的完整示例](examples/rain-stop/story.json) |
+| 人物换脸、反打穿帮、宫格数不对 | [ImageGen 角色三视图、表情、空景、道具与分镜设计](docs/07-storyboard.md) |
+| 如何给眼前的这一镜指定角色、地点、道具与音色 | [Renoise MCP 与分段制作](docs/08-production.md) |
+| 只有自己的录音或想用 MiniMax TTS | [逐句配音、时间校正、WAV、SRT、MP4](docs/09-voice.md) |
+| 已经有几段，先看模型原声 | `python scripts/compile.py copy raw.mp4 01.mp4 02.mp4`，兼容的 MP4 直接拼接 |
+
+绘图提示词可以交给 ImageGen 等工具，视频任选下面一种接法。原生对白好用就保留。没有声音样本时用 `--no-samples` 保留台词与语气。声线要求严格时用 `--external-voice` 让画面留出口型，再按每个角色固定的音色或自己的录音配音。换轨会同时移除原来混在一起的音乐和环境声，保留原声文件。
+
+### 视频服务任选其一
+
+| 方式 | 环境变量或条件 | 上手 |
+|---|---|---|
+| Renoise MCP | 已连接的宿主、可用素材 ID | [上传、核价、批量任务与原声直拼](docs/08-production.md) |
+| Seedance，火山方舟 | `ARK_API_KEY` | [编号多图、多声音参考或单镜首帧](docs/11-direct-api.md) |
+| MiniMax 海螺 | `MINIMAX_API_KEY` | [单镜文生或首帧生成](docs/11-direct-api.md) · [同平台独立配音](docs/09-voice.md) |
+| MAGI-2，Sand AI | `SAND_API_KEY` | [原生 v2 有序图像和音频](docs/12-magi.md) |
+| OpenRouter | `OPENROUTER_API_KEY` | [实时选型、参数预检和下载](docs/10-openrouter.md)，包括 Seedance、Gemini Omni、Veo、Runway 等，按实时目录为准 |
+
+所有视频脚本默认仅预览，`--submit` 会创建计费任务。MiniMax 语音要求同时传 `--generate-missing --allow-paid`。素材、密钥和任务回执请留在私有目录。直连接口已做离线请求测试，具体模型权限和出片效果请用自己的账户先试一镜。图像处理脚本需 Pillow，媒体检查、配音和合成需 FFmpeg 与 ffprobe。运行 `python -m unittest discover -s tests` 自检。
+
+### 原有无对白单元剧
+
+[即梦单元剧操作步骤](docs/legacy-comedy.md) · 原来的 `series.json` 与 `episode.json` 仍然适用。
+
 **汤圆和油条**：一只圆滚滚的白仓鼠，一条超长的腊肠狗，在公园里跟鸽子帮抢一块煎饼。油条把身子拉长当桥、拉成弹弓，汤圆缩成球当保龄球撞进鸽群，抢回来一看，煎饼只剩一个圈。30 秒，没有一句台词，一次生成。
 
-这个仓库是做这种 **AI 动画单元剧** 的完整流程，免费开源：固定几个原创角色，以后每集说一句主题，就能出一集。
+这个示例先固定几位原创角色，以后每集说一句主题就能继续写。
 
 - **Claude Skill**：装进 [Claude Code](https://claude.com/claude-code) 后说「出一集汤圆和油条抢冰淇淋」，它写剧本、出提示词、检查成片
 - **提示词自动拼**：出场角色几个、@图 编号就排几个；时长多长、宫格就几格；秒数自动对齐
@@ -60,17 +118,13 @@ https://github.com/user-attachments/assets/3e79e4f6-5893-4660-870c-5d18d0f3dc05
 - 即梦会员（画布 + Seedance 2.5）；海外用 Dreamina，提示词通用
 - 跑脚本：Python 3.9+、ffmpeg、`pip install pillow`
 
-### 安装成 Claude Skill
-
-```bash
-git clone https://github.com/10291124jcjc-dotcom/ai-anime-series.git ~/.claude/skills/ai-anime-series
-```
-
-Windows 上把 `~/.claude/skills` 换成 `%USERPROFILE%\.claude\skills`。然后在 Claude Code 里说：
+### 单元剧示例指令
 
 > 我想做一个 AI 动画号，主角是一只胖猫和一只瘦老鼠，在菜市场
 
 ### 只用脚本
+
+旧版 `setup_check.py` 复制的是字段模板，先补齐角色和全部镜头，再跑 `make_prompts.py`。想直接跑通时，请使用 [汤圆和油条的完整样例](examples/tangyuan-youtiao/) 的副本。
 
 ```bash
 python scripts/setup_check.py my-series ep01            # 检查环境、建文件夹、复制模板
@@ -90,7 +144,9 @@ python scripts/compile.py concat 合集.mp4 ep01.mp4 ep02.mp4 --titles "第1集"
 - 配乐用即梦生成的，或者你自己有版权的
 - 发布时标注 AI 生成
 
-### 作者
+### 许可与作者
+
+`scripts/` 内代码采用 MIT，文档、示例及其他内容采用 CC BY-NC 4.0，详见 [LICENSE](LICENSE)。
 
 硅基废话（X：[@DDJCXX](https://x.com/DDJCXX)）。做出来的视频欢迎 @ 我。
 
@@ -99,6 +155,8 @@ python scripts/compile.py concat 合集.mp4 ep01.mp4 ep02.mp4 --titles "第1集"
 ---
 
 ## English
+
+For dialogue-driven series, start with the [two-part example](examples/rain-stop/preview.md). Run `python scripts/drama.py examples/rain-stop/story.json --out build/rain` locally to generate character and set briefs, panel prompts, ordered references, timed dialogue, and separate motion prompts. Use [Renoise MCP](docs/08-production.md), [Seedance or MiniMax](docs/11-direct-api.md), [MAGI-2](docs/12-magi.md), or [OpenRouter](docs/10-openrouter.md). [Dubbing](docs/09-voice.md) works with local recordings or optional MiniMax speech. Generation costs depend on the provider. The original silent comedy workflow follows.
 
 **Tangyuan & Youtiao**: a round white hamster and an extra-long dachshund fight a pigeon gang over a pancake in the park. The dachshund stretches into a bridge and a slingshot, the hamster rolls into the pigeons like a bowling ball, and the pancake they win back is just a ring. 30 seconds, no dialogue, generated in one go.
 

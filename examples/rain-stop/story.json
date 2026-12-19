@@ -1,0 +1,185 @@
+{
+  "title": "雨里那把伞",
+  "style": "细腻三维动画，水汽柔化远景，眼睛与手指清晰，路面青灰，橘黄只落在旧伞和车灯。写实布料，自然表演。",
+  "ratio": "16:9",
+  "cast": {
+    "zhi": {
+      "name": "阿枝",
+      "look": "成年女修伞师，圆脸，短发，右侧银色小夹，米白工装外套，青灰袖口",
+      "voice": "年轻女中音，话短，先有点冲，后半句慢下来",
+      "voice_id": "Chinese (Mandarin)_Crisp_Girl",
+      "expressions": [
+        "警觉",
+        "挑眉",
+        "不耐烦",
+        "愣住",
+        "忍笑",
+        "眼眶湿润"
+      ]
+    },
+    "lu": {
+      "name": "老陆",
+      "look": "六十岁男司机，方下巴，灰色平头，墨绿夹克，左胸缝一小块旧布",
+      "voice": "沉稳男声，轻声慢说，词尾收住",
+      "voice_id": "Chinese (Mandarin)_Reliable_Executive"
+    }
+  },
+  "scenes": {
+    "stop": {
+      "name": "末班站台",
+      "look": "雨夜，站亭左边是修伞铺，右边停蓝色旧公交，后门朝镜头，站台不设广告字，车灯从右照来。"
+    },
+    "shop": {
+      "name": "修伞铺",
+      "look": "同一雨夜，柜台左侧一盏暖灯，右侧向外开的玻璃门能看见蓝车，雨水顺玻璃流下。"
+    }
+  },
+  "props": {
+    "umbrella": {
+      "name": "旧黄伞",
+      "look": "磨白的姜黄布面，深木弯柄，伞尖缺一块，左数第二根伞骨有一圈红线。",
+      "sheet": "给出展开正面、收拢侧面和红线特写。"
+    },
+    "basket": {
+      "name": "借伞筒",
+      "look": "半人高的奶白搪瓷直筒，底部有青色磕痕，空筒不带字。"
+    }
+  },
+  "parts": [
+    {
+      "title": "他又来拿伞",
+      "duration": 12,
+      "grid": [
+        2,
+        2
+      ],
+      "continuity": "阿枝左、老陆右。旧伞始终收拢。结尾停在伞柄要递出去的一刻。",
+      "shots": [
+        {
+          "dur": 2.4,
+          "scene": "shop",
+          "camera": "柜台高度，平视双人中景",
+          "action": "[lu]伸手来取[umbrella]，[zhi]一把按住伞柄。",
+          "lip": "zhi",
+          "sfx": "木柄轻磕柜台",
+          "anchor": "画左是米白工装，画右是墨绿夹克，旧伞收拢横放。",
+          "frame": "[lu]右指刚要碰到伞柄，[zhi]的手悬在伞柄上方。"
+        },
+        {
+          "dur": 2.6,
+          "scene": "shop",
+          "camera": "切手部大特写",
+          "action": "[zhi]的手压住[umbrella]，红线从布面缝隙里露出。",
+          "sfx": "雨声不变",
+          "anchor": "画左米白袖口，收拢的伞横贯下沿。",
+          "frame": "[zhi]的手刚压住[umbrella]，红线大半被伞布遮住。"
+        },
+        {
+          "dur": 3.2,
+          "scene": "shop",
+          "camera": "越[zhi]的肩反打",
+          "action": "[lu]抬眼，瞥一眼窗外，朝门口侧身。",
+          "lip": "lu",
+          "anchor": "画左只露肩，画右的人物正脸清晰，右后方是玻璃门。",
+          "frame": "[lu]正望着面前的修伞师。"
+        },
+        {
+          "dur": 3.8,
+          "scene": "shop",
+          "camera": "从柜台右侧轻推",
+          "action": "[zhi]皱眉，把[umbrella]的弯柄转向画右，递出一半。",
+          "lip": "zhi",
+          "sfx": "远处公交气刹",
+          "anchor": "[zhi]在画左，伞尖向左，伞收拢。",
+          "frame": "[zhi]看向画外右侧，握住[umbrella]弯柄，还没递出。"
+        }
+      ],
+      "lines": [
+        {
+          "start": 0.35,
+          "end": 3.85,
+          "speaker": "zhi",
+          "text": "陆师傅，这把伞你都修了七回了。",
+          "acting": "压住笑，数到七时加重"
+        },
+        {
+          "start": 5.25,
+          "end": 7.7,
+          "speaker": "lu",
+          "text": "再撑一趟就好。",
+          "acting": "压低声音"
+        },
+        {
+          "start": 8.5,
+          "end": 10.9,
+          "speaker": "zhi",
+          "text": "您自己怎么不打？",
+          "acting": "语气放软"
+        }
+      ]
+    },
+    {
+      "title": "最后一趟",
+      "duration": 12,
+      "grid": [
+        2,
+        2
+      ],
+      "continuity": "接上段递伞方向，从左接到右。伞始终收拢，车灯在右。先看见伞筒，最后才见老陆淋雨。",
+      "shots": [
+        {
+          "dur": 2.5,
+          "scene": "stop",
+          "camera": "同高度匹配切，近景跟手",
+          "action": "[lu]从左侧接过[umbrella]，带着伞向右移出画面。",
+          "sfx": "雨滴打在衣领上",
+          "anchor": "只拍墨绿袖口和右手，收拢的伞柄从左伸入。",
+          "frame": "[lu]右手迎着[umbrella]的木柄，掌心尚未合拢。"
+        },
+        {
+          "dur": 3,
+          "scene": "stop",
+          "camera": "低机位，固定插镜",
+          "action": "[umbrella]滑进[basket]，红线挂住筒口，轻弹一下。",
+          "sfx": "金属筒轻响",
+          "anchor": "伞竖直收拢，车灯从画右打来，画面里没有人。",
+          "frame": "[umbrella]的伞尖悬在[basket]的筒口。"
+        },
+        {
+          "dur": 3.25,
+          "scene": "stop",
+          "camera": "侧拍中景，微向右跟",
+          "action": "[lu]满头雨水停在车门前，回头向左笑了一下。",
+          "lip": "lu",
+          "anchor": "[lu]在画右，车门在身后，视线朝右。",
+          "frame": "[lu]面朝车门，外套肩头已湿透。"
+        },
+        {
+          "dur": 3.25,
+          "scene": "stop",
+          "camera": "站台反打，静止收尾",
+          "action": "[zhi]站在左边，伸手把[basket]里的[umbrella]扶正，眼眶湿润。",
+          "sfx": "车门合拢，雨声留半秒",
+          "anchor": "[zhi]在画左，筒在右前景，车灯在右。",
+          "frame": "[zhi]抬起右手，指尖离[basket]中歪斜的[umbrella]还有半掌。"
+        }
+      ],
+      "lines": [
+        {
+          "start": 0.55,
+          "end": 3.1,
+          "speaker": "lu",
+          "text": "这伞是给下车的人留的。",
+          "acting": "像说一件再平常不过的事"
+        },
+        {
+          "start": 5.9,
+          "end": 9.75,
+          "speaker": "lu",
+          "text": "明天我退休了，就麻烦你了。",
+          "acting": "笑一下才说后半句"
+        }
+      ]
+    }
+  ]
+}

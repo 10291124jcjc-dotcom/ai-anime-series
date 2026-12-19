@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 动画短剧"
+  short_description: "从一句故事写剧本、定角色、画宫格分镜，逐镜编排对白并合成连续动画"
+  default_prompt: "用 $ai-anime-series 写一集两位原创角色的雨夜短剧，先给我看镜头表、定妆图和分镜提示词。"
