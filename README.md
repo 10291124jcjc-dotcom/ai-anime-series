@@ -1,22 +1,49 @@
 # AI 动画短剧 · AI Anime Series
 
-[中文](#中文) · [English](#english) · [安装到 Codex 或 Claude Code](#安装) · [Skill 入口](SKILL.md)
+从一句故事开始，写剧本、定角色、画分镜，再生成动画。先看同一个 Skill 做出的两种短片。
 
-给助手一句故事，沿用同一批原创角色拍下一集。支持**带对白的多场景连续剧**和**无对白动作喜剧**。已有剧本也可以从出图、分镜、配音或拼接环节开始。
+<table>
+<tr>
+<td width="50%" valign="top">
 
-[直接看两段剧本和逐镜提示词](examples/rain-stop/preview.md)　·　[五段 130 秒制作记录](docs/08-production.md)　·　[本地配音](docs/09-voice.md)
+**有对白的爱情短剧《念念》**
 
-**原有单元剧成片**
+2 分 10 秒　·　四个角色　·　五段原声直拼
+
+https://github.com/user-attachments/assets/e5a676d8-4351-4d53-bd03-b03cda3ba8f8
+
+他又带着玫瑰来看念念了。她笑他爱哭，他却一句也听不见。
+
+[单独播放](https://github.com/user-attachments/assets/e5a676d8-4351-4d53-bd03-b03cda3ba8f8)　·　[看五段怎么接](docs/08-production.md)
+
+</td>
+<td width="50%" valign="top">
+
+**无对白的动物喜剧《抢煎饼》**
+
+30 秒　·　九格分镜　·　一次生成
 
 https://github.com/user-attachments/assets/3e79e4f6-5893-4660-870c-5d18d0f3dc05
 
-汤圆和油条 第 1 集《抢煎饼》，30 秒，即梦 Seedance 2.5 一次生成（480p）。视频文件：[`assets/demo.mp4`](assets/demo.mp4)
+一群鸽子抢走了煎饼。白仓鼠汤圆和腊肠狗油条，一个滚成球，一个拉成弹弓。
+
+[单独播放](https://github.com/user-attachments/assets/3e79e4f6-5893-4660-870c-5d18d0f3dc05)　·　[看九宫格分镜](examples/tangyuan-youtiao/ep01/故事板.jpg)
+
+</td>
+</tr>
+</table>
+
+播放《念念》时，点播放器的小喇叭打开声音。两部都是完整样片，均为 480p。
+
+[安装 Skill](#安装)　·　[写剧本和逐镜提示词](examples/rain-stop/preview.md)　·　[本地配音](docs/09-voice.md)　·　[Skill 入口](SKILL.md)　·　[English](#english)
 
 ---
 
 ## 中文
 
 ### 安装
+
+可以沿用同一批原创角色拍下一集，也可以替换演员、地点和剧本。已有定稿时，直接从出图、分镜、配音或拼接环节开始。
 
 在终端中按使用的工具选择一条命令。已安装过的用户先保留自定义内容，再在旧目录运行 `git pull --ff-only`。
 
@@ -66,11 +93,11 @@ python scripts/dub.py build/rain/cues.json
 
 ### 原有无对白单元剧
 
-[即梦单元剧操作步骤](docs/legacy-comedy.md) · 原来的 `series.json` 与 `episode.json` 仍然适用。
+[即梦单元剧操作步骤](docs/legacy-comedy.md) · [《抢煎饼》原始 MP4](assets/demo.mp4) · 原来的 `series.json` 与 `episode.json` 仍然适用。
 
 **汤圆和油条**：一只圆滚滚的白仓鼠，一条超长的腊肠狗，在公园里跟鸽子帮抢一块煎饼。油条把身子拉长当桥、拉成弹弓，汤圆缩成球当保龄球撞进鸽群，抢回来一看，煎饼只剩一个圈。30 秒，没有一句台词，一次生成。
 
-这个示例先固定几位原创角色，以后每集说一句主题就能继续写。
+这部样片用即梦 Seedance 2.5 生成。先固定几位原创角色，以后每集说一句主题就能继续写。
 
 - **Claude Skill**：装进 [Claude Code](https://claude.com/claude-code) 后说「出一集汤圆和油条抢冰淇淋」，它写剧本、出提示词、检查成片
 - **提示词自动拼**：出场角色几个、@图 编号就排几个；时长多长、宫格就几格；秒数自动对齐
@@ -155,6 +182,8 @@ python scripts/compile.py concat 合集.mp4 ep01.mp4 ep02.mp4 --titles "第1集"
 ---
 
 ## English
+
+Watch both full films above. [Niannian](https://github.com/user-attachments/assets/e5a676d8-4351-4d53-bd03-b03cda3ba8f8) is a 130-second romantic drama with four characters and five joined clips. [The Pancake Chase](https://github.com/user-attachments/assets/3e79e4f6-5893-4660-870c-5d18d0f3dc05) is a 30-second silent comedy made in one generation. Unmute the first player for the original Mandarin dialogue.
 
 For dialogue-driven series, start with the [two-part example](examples/rain-stop/preview.md). Run `python scripts/drama.py examples/rain-stop/story.json --out build/rain` locally to generate character and set briefs, panel prompts, ordered references, timed dialogue, and separate motion prompts. Use [Renoise MCP](docs/08-production.md), [Seedance or MiniMax](docs/11-direct-api.md), [MAGI-2](docs/12-magi.md), or [OpenRouter](docs/10-openrouter.md). [Dubbing](docs/09-voice.md) works with local recordings or optional MiniMax speech. Generation costs depend on the provider. The original silent comedy workflow follows.
 
